@@ -246,17 +246,24 @@ function sendRequest(e){
 }
  
 function loadQuranAd(){
-  document.getElementById("adTitle").value = "قورئانی پیرۆز";
+  document.getElementById("adTitle").value =
+    "قورئانی پیرۆز";
+
   document.getElementById("adPrice").value = "";
 
   document.getElementById("adText").value =
+    "📖 قورئانی پیرۆز\n" +
     "قورئان بخوێنەوە، دڵت ئارام بکە\n" +
-    "خوێندنەوە و گوێگرتنی قورئان\n" +
-    "زیکری بەیانی و ئێوارە\n" +
-    "کاتی نوێژ، بانگ و قیبلەنما";
+    "🎧 خوێندنەوە و گوێگرتنی قورئان\n" +
+    "🤲 زیکری بەیانی و ئێوارە\n" +
+    "🕌 کاتی نوێژ و بانگ\n" +
+    "🧭 قیبلەنما\n" +
+    "هاوڕێی ڕۆژانەی تۆ بەرەو ئارامی دڵ";
 
   document.getElementById("videoStatus").textContent =
-    "دەقی ڕیکلامی قورئانی پیرۆز ئامادە کرا";
+    "ڕیکلامی قورئانی پیرۆز ئامادەیە";
+
+  previewAd();
 }
 
 let adImage = new Image();
