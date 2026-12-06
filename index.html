@@ -3,55 +3,154 @@
 <html lang="ku" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ریکلامی تایبەت</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ریکلامی تایبەت | Special Advertising</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Tahoma,sans-serif;
- background:#031b16;
- color:#fff4d2;
- text-align:center;
+ margin:0;background:#031b16;color:#fff4d2;
+ font-family:Tahoma,Arial,sans-serif;
 }
-header{padding:45px 15px}
-h1{color:#c9a64b;font-size:34px}
-p{line-height:2}
-.card{
- margin:18px;
- padding:25px;
- border:1px solid #c9a64b;
- border-radius:20px;
- background:#062b20;
+header{
+ padding:18px 15px;text-align:center;
+ border-bottom:1px solid #c9a64b;
+ background:#02130f;
 }
+.logo{font-size:27px;color:#c9a64b;font-weight:bold}
+.sub{color:#d7c99f;font-size:12px}
+nav{display:flex;justify-content:center;gap:8px;padding:15px;flex-wrap:wrap}
 button{
- background:#c9a64b;
- color:#031b16;
- border:0;
- border-radius:12px;
- padding:14px 25px;
- font-size:17px;
- font-weight:bold;
+ cursor:pointer;border:1px solid #c9a64b;
+ background:#c9a64b;color:#031b16;
+ border-radius:10px;padding:11px 15px;font-weight:bold;
 }
-footer{padding:25px;color:#c9a64b}
+nav button{background:#062b20;color:#fff4d2}
+.hero{
+ margin:15px;padding:40px 20px;text-align:center;
+ border:1px solid #c9a64b;border-radius:22px;
+ background:linear-gradient(145deg,#0b3b2d,#02130f);
+}
+.hero h1{font-size:32px;color:#e4c46b;line-height:1.6}
+.hero p{line-height:2;color:#eee2c4}
+.section{padding:18px}
+.section h2{text-align:center;color:#d9b95e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:#062b20;border:1px solid #806a36;
+ border-radius:17px;padding:20px 10px;text-align:center;
+}
+.card .emoji{font-size:32px}
+.card h3{color:#e5c56d;font-size:16px}
+.card p{font-size:13px;line-height:1.8}
+.contact{
+ margin:15px;padding:22px;background:#062b20;
+ border:1px solid #c9a64b;border-radius:18px;
+}
+input,textarea,select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #b99a4b;border-radius:9px;
+ background:#031b16;color:white;font-family:inherit;
+}
+textarea{height:100px}
+.submit{width:100%;margin-top:10px}
+footer{text-align:center;padding:25px;color:#c9a64b}
 </style>
 </head>
 <body>
 <header>
-<h1>ریکلامی تایبەت</h1>
-<p>داهێنان لە ڕیکلامدا، سەرکەوتن بۆ براندەکەت</p>
+<div class="logo">✦ ریکلامی تایبەت ✦</div>
+<div class="sub">SPECIAL ADVERTISING STUDIO</div>
 </header>
-<div class="card">
-<h2>بەخێربێن بۆ ستۆدیۆی ڕیکلام</h2>
-<p>دروستکردنی ڤیدیۆ، پۆستەر و ڕیکلامی پیشەیی بۆ کاروبارەکان.</p>
-<button onclick="alert('بە زوویی پەیوەندیتان پێوە دەکەین')">داواکردنی ڕیکلام</button>
+
+<nav>
+<button onclick="setLang('ku')">کوردی</button>
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('en')">English</button>
+</nav>
+
+<section class="hero">
+<h1 id="title">بەرهەمەکەت بە شێوەیەکی تایبەت بناسێنە</h1>
+<p id="desc">ڕیکلامی جوان، داهێنەرانە و پیشەیی بۆ کاروبارەکەت.</p>
+<button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" id="heroBtn">داواکردنی ڕیکلام</button>
+</section>
+
+<section class="section">
+<h2 id="servicesTitle">خزمەتگوزارییەکانمان</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🎬</div><h3 id="s1">ڕیکلامی ڤیدیۆیی</h3><p id="d1">ڤیدیۆی جوان بۆ ناساندنی بەرهەمەکانت.</p></div>
+<div class="card"><div class="emoji">🎨</div><h3 id="s2">پۆستەر و دیزاین</h3><p id="d2">دیزاینی تایبەت و سەرنجڕاکێش.</p></div>
+<div class="card"><div class="emoji">📱</div><h3 id="s3">ڕیکلامی سۆشیال میدیا</h3><p id="d3">بۆ TikTok و Facebook و Instagram.</p></div>
+<div class="card"><div class="emoji">🏪</div><h3 id="s4">ڕیکلامی دوکان و کۆمپانیا</h3><p id="d4">ناسنامەیەکی جوان بۆ کاروبارەکەت.</p></div>
 </div>
-<div class="card">
-<h2>خزمەتگوزارییەکانمان</h2>
-<p>🎬 ڕیکلامی ڤیدیۆیی</p>
-<p>📱 ڕیکلامی TikTok و Facebook</p>
-<p>🎨 پۆستەر و دیزاین</p>
-</div>
-<footer>© 2026 ریکلامی تایبەت</footer>
+</section>
+
+<section class="contact" id="contact">
+<h2 id="contactTitle">داواکردنی ڕیکلام</h2>
+<form onsubmit="sendRequest(event)">
+<input id="name" placeholder="ناوی تۆ" required>
+<input id="phone" placeholder="ژمارەی تەلەفۆن" required>
+<select id="type">
+<option>ڕیکلامی ڤیدیۆیی</option>
+<option>پۆستەر و دیزاین</option>
+<option>ڕیکلامی سۆشیال میدیا</option>
+<option>جۆرێکی تر</option>
+</select>
+<textarea id="details" placeholder="وردەکاری داواکارییەکەت"></textarea>
+<button class="submit" id="sendBtn">ناردنی داواکاری</button>
+</form>
+</section>
+
+<footer>© 2026 ریکلامی تایبەت - Special Advertising</footer>
+
+<script>
+const translations={
+ku:{
+title:"بەرهەمەکەت بە شێوەیەکی تایبەت بناسێنە",
+desc:"ڕیکلامی جوان، داهێنەرانە و پیشەیی بۆ کاروبارەکەت.",
+heroBtn:"داواکردنی ڕیکلام",servicesTitle:"خزمەتگوزارییەکانمان",
+s1:"ڕیکلامی ڤیدیۆیی",d1:"ڤیدیۆی جوان بۆ ناساندنی بەرهەمەکانت.",
+s2:"پۆستەر و دیزاین",d2:"دیزاینی تایبەت و سەرنجڕاکێش.",
+s3:"ڕیکلامی سۆشیال میدیا",d3:"بۆ TikTok و Facebook و Instagram.",
+s4:"ڕیکلامی دوکان و کۆمپانیا",d4:"ناسنامەیەکی جوان بۆ کاروبارەکەت.",
+contactTitle:"داواکردنی ڕیکلام",sendBtn:"ناردنی داواکاری"
+},
+ar:{
+title:"عرّف بمنتجك بطريقة مميزة",
+desc:"إعلانات جميلة وإبداعية واحترافية لمشروعك.",
+heroBtn:"اطلب إعلاناً",servicesTitle:"خدماتنا",
+s1:"إعلانات الفيديو",d1:"فيديو مميز للتعريف بمنتجاتك.",
+s2:"الملصقات والتصميم",d2:"تصاميم خاصة وجذابة.",
+s3:"إعلانات التواصل الاجتماعي",d3:"لتيك توك وفيسبوك وإنستغرام.",
+s4:"إعلانات المتاجر والشركات",d4:"هوية جميلة لمشروعك.",
+contactTitle:"طلب إعلان",sendBtn:"إرسال الطلب"
+},
+en:{
+title:"Present Your Business in a Special Way",
+desc:"Creative, beautiful and professional advertising for your business.",
+heroBtn:"Request an Ad",servicesTitle:"Our Services",
+s1:"Video Advertising",d1:"Creative videos to showcase your products.",
+s2:"Posters & Design",d2:"Unique and attractive designs.",
+s3:"Social Media Ads",d3:"For TikTok, Facebook and Instagram.",
+s4:"Business Advertising",d4:"A beautiful identity for your business.",
+contactTitle:"Request an Advertisement",sendBtn:"Send Request"
+}};
+function setLang(lang){
+let t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="en"?"ltr":"rtl";
+Object.keys(t).forEach(id=>{
+let el=document.getElementById(id);
+if(el)el.textContent=t[id];
+});
+}
+function sendRequest(e){
+e.preventDefault();
+let message="داواکاری ڕیکلام\nناو: "+document.getElementById("name").value+
+"\nتەلەفۆن: "+document.getElementById("phone").value+
+"\nجۆر: "+document.getElementById("type").value+
+"\nوردەکاری: "+document.getElementById("details").value;
+alert("داواکارییەکەت ئامادەیە. بۆ ناردنی ڕاستەقینە پێویستە ژمارەی WhatsApp زیاد بکەین.");
+}
+</script>
 </body>
 </html>
