@@ -248,21 +248,42 @@ let adReady = false;
 let adRecording = false;
 let adAnimation;
 
+
+let selectedMedia = [];
+
 document.getElementById("adImage").addEventListener("change", function(){
- const file = this.files[0];
- if(!file) return;
+  const files = Array.from(this.files).slice(0,10);
+  const gallery = document.getElementById("mediaGallery");
 
- const reader = new FileReader();
+  gallery.innerHTML = "";
+  selectedMedia = [];
 
- reader.onload = function(e){
-   adImage.onload = function(){
-     adReady = true;
-     previewAd();
-   };
-   adImage.src = e.target.result;
- };
- reader.readAsDataURL(file);
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+    selectedMedia.push({
+      url: url,
+      type: file.type.startsWith("video/") ? "video" : "image"
+    });
+
+    let preview;
+
+    if(file.type.startsWith("video/")){
+      preview = document.createElement("video");
+      preview.src = url;
+      preview.muted = true;
+      preview.playsInline = true;
+    }else{
+      preview = document.createElement("img");
+      preview.src = url;
+    }
+
+    gallery.appendChild(preview);
+  });
+
+  document.getElementById("videoStatus").textContent =
+    selectedMedia.length + " فایل هەڵبژێردرا";
 });
+
 
 function drawAd(time=0){
  const canvas = document.getElementById("videoCanvas");
