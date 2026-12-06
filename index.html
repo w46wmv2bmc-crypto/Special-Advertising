@@ -285,76 +285,273 @@ document.getElementById("adImage").addEventListener("change", function(){
 });
 
 
-function drawAd(time=0){
- const canvas = document.getElementById("videoCanvas");
- const ctx = canvas.getContext("2d");
- const w = canvas.width, h = canvas.height;
 
- ctx.fillStyle="#031b16";
- ctx.fillRect(0,0,w,h);
+async function prepareAdMedia(){
+  for(const item of selectedMedia){
+    if(item.element) continue;
 
- if(adReady){
-   let scale=Math.max(w/adImage.width,h/adImage.height);
-   let iw=adImage.width*scale;
-   let ih=adImage.height*scale;
-   let zoom=1+0.04*Math.sin(time/1000);
+    if(item.type === "image"){
+      const img = new Image();
+      img.src = item.url;
 
-   ctx.save();
-   ctx.translate(w/2,h/2);
-   ctx.scale(zoom,zoom);
-   ctx.drawImage(adImage,-iw/2,-ih/2,iw,ih);
-   ctx.restore();
- }
+      await new Promise((resolve, reject)=>{
+        img.onload = resolve;
+        img.onerror = reject;
+      });
 
- let gradient=ctx.createLinearGradient(0,0,0,h);
- gradient.addColorStop(0,"rgba(0,0,0,.2)");
- gradient.addColorStop(.45,"rgba(0,0,0,.15)");
- gradient.addColorStop(1,"rgba(0,0,0,.9)");
-
- ctx.fillStyle=gradient;
- ctx.fillRect(0,0,w,h);
-
- ctx.textAlign="center";
- ctx.direction="rtl";
-
- ctx.fillStyle="#e5c56d";
- ctx.font="bold 42px Tahoma";
- ctx.fillText("✦ ریکلامی تایبەت ✦",w/2,110);
-
- ctx.fillStyle="#ffffff";
- ctx.font="bold 52px Tahoma";
- ctx.fillText(
-  document.getElementById("adTitle").value || "بەرهەمی تایبەت",
-  w/2,850,650
- );
-
- ctx.fillStyle="#e5c56d";
- ctx.font="bold 40px Tahoma";
- ctx.fillText(
-  document.getElementById("adPrice").value,
-  w/2,930,650
- );
-
- ctx.fillStyle="#ffffff";
- ctx.font="30px Tahoma";
-
- let words=(document.getElementById("adText").value || "باشترین هەڵبژاردن بۆ تۆ").split(" ");
- let line="", y=1010;
-
- words.forEach(word=>{
-   let test=line+word+" ";
-   if(ctx.measureText(test).width>620){
-     ctx.fillText(line,w/2,y);
-     y+=48;
-     line=word+" ";
-   }else line=test;
- });
- if(line)ctx.fillText(line,w/2,y);
-
- ctx.fillStyle="#e5c56d";
- ctx.font="bold 30px Tahoma";
- ctx.fillText("Special Advertising",w/2,1190);
+      item.element = img;
+    }else{
+      const video = document.createElement("video");
+      video.src = item.url;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      item.element = video;
+    }
+  }
 }
+
+let currentScene = -1;
+
+function drawAd(time=0){
+  const canvas = document.getElementById("videoCanvas");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.fillStyle = "#031b16";
+  ctx.fillRect(0,0,w,h);
+
+  if(!selectedMedia.length) return;
+
+  const sceneDuration = 3000;
+  const sceneIndex =
+    Math.floor(time / sceneDuration) % selectedMedia.length;
+
+  const item = selectedMedia[sceneIndex];
+
+  if(sceneIndex !== currentScene){
+    selectedMedia.forEach(media=>{
+      if(media.type === "video" && media.element){
+        media.element.pause();
+      }
+    });
+
+    currentScene = sceneIndex;
+
+    if(item.type === "video"){
+      item.element.play().catch(()=>{});
+    }
+  }
+
+  const media = item.element;
+
+  if(media){
+    const mw = media.videoWidth || media.naturalWidth;
+    const mh = media.videoHeight || media.naturalHeight;
+
+    if(mw && mh){
+      const scale = Math.max(w/mw,h/mh);
+      const iw = mw*scale;
+      const ih = mh*scale;
+
+      ctx.drawImage(
+        media,
+        (w-iw)/2,
+        (h-ih)/2,
+        iw,
+        ih
+      );
+    }
+  }
+
+  const gradient = ctx.createLinearGradient(0,0,0,h);
+  gradient.addColorStop(0,"rgba(0,0,0,.35)");
+  gradient.addColorStop(.55,"rgba(0,0,0,.1)");
+  gradient.addColorStop(1,"rgba(0,0,0,.9)");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.textAlign = "center";
+  ctx.direction = "rtl";
+
+  ctx.fillStyle = "#e5c56d";
+  ctx.font = "bold 42px Tahoma";
+  ctx.fillText("✦ ریکلامی تایبەت ✦",w/2,110);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 52px Tahoma";
+  ctx.fillText(
+    document.getElementById("adTitle").value || "بەرهەمی تایبەت",
+    w/2,850,650
+  );
+
+  ctx.fillStyle = "#e5c56d";
+  ctx.font = "bold 40px Tahoma";
+  ctx.fillText(
+    document.getElementById("adPrice").value,
+    w/2,930,650
+  );
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "30px Tahoma";
+
+  const words = (
+    document.getElementById("adText").value ||
+    "باشترین هەڵبژاردن بۆ تۆ"
+  ).split(/\s+/);
+
+  let line = "";
+  let y = 1010;
+
+  words.forEach(word=>{
+    const test = line + word + " ";
+    if(ctx.measureText(test).width > 620){
+      ctx.fillText(line,w/2,y);
+      y += 48;
+      line = word + " ";
+    }else{
+      line = test;
+    }
+  });
+
+  if(line) ctx.fillText(line,w/2,y);
+
+  ctx.fillStyle = "#e5c56d";
+  ctx.font = "bold 30px Tahoma";
+  ctx.fillText("Special Advertising",w/2,1190);
+}
+
+async function previewAd(){
+  if(adRecording) return;
+
+  if(!selectedMedia.length){
+    document.getElementById("videoStatus").textContent =
+      "سەرەتا وێنە یان ڤیدیۆ هەڵبژێرە";
+    return;
+  }
+
+  try{
+    await prepareAdMedia();
+    cancelAnimationFrame(adAnimation);
+    currentScene = -1;
+
+    const started = performance.now();
+
+    function animate(now){
+      drawAd(now-started);
+      adAnimation = requestAnimationFrame(animate);
+    }
+
+    adAnimation = requestAnimationFrame(animate);
+
+    document.getElementById("videoStatus").textContent =
+      "پێشبینینی ڕیکلامەکەت چالاکە";
+  }catch(error){
+    document.getElementById("videoStatus").textContent =
+      "هەڵە لە خوێندنەوەی فایلەکان";
+  }
+}
+
+async function startAdVideo(){
+  if(adRecording) return;
+
+  const canvas = document.getElementById("videoCanvas");
+  const status = document.getElementById("videoStatus");
+
+  if(!selectedMedia.length){
+    status.textContent = "سەرەتا وێنە یان ڤیدیۆ هەڵبژێرە";
+    return;
+  }
+
+  if(!canvas.captureStream || !window.MediaRecorder){
+    status.textContent =
+      "ئەم وێبگەڕە پشتگیری تۆمارکردنی ڤیدیۆ ناکات";
+    return;
+  }
+
+  try{
+    await prepareAdMedia();
+
+    let mime = "";
+
+    if(MediaRecorder.isTypeSupported("video/mp4")){
+      mime = "video/mp4";
+    }else if(MediaRecorder.isTypeSupported("video/webm")){
+      mime = "video/webm";
+    }else{
+      status.textContent = "فۆرماتی ڤیدیۆ پشتگیری ناکرێت";
+      return;
+    }
+
+    cancelAnimationFrame(adAnimation);
+    currentScene = -1;
+
+    const stream = canvas.captureStream(30);
+    const recorder = new MediaRecorder(stream,{mimeType:mime});
+    const chunks = [];
+
+    adRecording = true;
+
+    recorder.ondataavailable = e=>{
+      if(e.data.size > 0) chunks.push(e.data);
+    };
+
+    recorder.onstop = ()=>{
+      const blob = new Blob(chunks,{type:mime});
+      const url = URL.createObjectURL(blob);
+      const link = document.getElementById("videoDownload");
+
+      link.href = url;
+      link.download = mime.includes("mp4")
+        ? "special-ad.mp4"
+        : "special-ad.webm";
+
+      link.style.display = "inline-block";
+
+      status.textContent = "ڤیدیۆکەت ئامادەیە ✅";
+
+      stream.getTracks().forEach(track=>track.stop());
+
+      selectedMedia.forEach(item=>{
+        if(item.type === "video" && item.element){
+          item.element.pause();
+        }
+      });
+
+      adRecording = false;
+    };
+
+    recorder.start();
+    status.textContent = "ڤیدیۆکە دروست دەکرێت...";
+
+    const duration = Math.max(15000,selectedMedia.length*3000);
+    const started = performance.now();
+
+    function recordFrame(now){
+      if(!adRecording) return;
+
+      const elapsed = now-started;
+      drawAd(elapsed);
+
+      if(elapsed >= duration){
+        recorder.stop();
+        return;
+      }
+
+      requestAnimationFrame(recordFrame);
+    }
+
+    requestAnimationFrame(recordFrame);
+
+  }catch(error){
+    adRecording = false;
+    status.textContent = "هەڵە لە دروستکردنی ڤیدیۆ ڕوویدا";
+  }
+}
+
 
 function previewAd(){
  if(adRecording)return;
