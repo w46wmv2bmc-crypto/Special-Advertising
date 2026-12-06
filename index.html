@@ -231,20 +231,7 @@ function sendRequest(e){
   let phone = document.getElementById("phone").value;
   let type = document.getElementById("type").value;
   let details = document.getElementById("details").value;
-function loadQuranAd(){
-  document.getElementById("adTitle").value = "قورئانی پیرۆز";
 
-  document.getElementById("adPrice").value = "";
-
-  document.getElementById("adText").value =
-    "قورئان بخوێنەوە، دڵت ئارام بکە\n" +
-    "خوێندنەوە و گوێگرتنی قورئان\n" +
-    "زیکری بەیانی و ئێوارە\n" +
-    "کاتی نوێژ، بانگ و قیبلەنما";
-
-  document.getElementById("videoStatus").textContent =
-    "دەقی ڕیکلامی قورئانی پیرۆز ئامادە کرا";
-}
   let message =
     "🌟 داواکاری نوێ - ریکلامی تایبەت\n\n" +
     "👤 ناو: " + name + "\n" +
@@ -258,6 +245,20 @@ function loadQuranAd(){
   window.open(url, "_blank");
 }
  
+function loadQuranAd(){
+  document.getElementById("adTitle").value = "قورئانی پیرۆز";
+  document.getElementById("adPrice").value = "";
+
+  document.getElementById("adText").value =
+    "قورئان بخوێنەوە، دڵت ئارام بکە\n" +
+    "خوێندنەوە و گوێگرتنی قورئان\n" +
+    "زیکری بەیانی و ئێوارە\n" +
+    "کاتی نوێژ، بانگ و قیبلەنما";
+
+  document.getElementById("videoStatus").textContent =
+    "دەقی ڕیکلامی قورئانی پیرۆز ئامادە کرا";
+}
+
 let adImage = new Image();
 let adReady = false;
 let adRecording = false;
