@@ -159,7 +159,9 @@ footer{text-align:center;padding:25px;color:#c9a64b}
 <input id="adPrice" placeholder="نرخ (ئارەزوومەندانە)">
 
 <textarea id="adText" placeholder="دەقی ڕیکلامەکەت"></textarea>
-
+<button type="button" onclick="loadQuranAd()">
+📖 ئامادەکردنی ڕیکلامی قورئانی پیرۆز
+</button>
 <div class="video-preview">
 <canvas id="videoCanvas" width="720" height="1280"></canvas>
 </div>
@@ -229,7 +231,20 @@ function sendRequest(e){
   let phone = document.getElementById("phone").value;
   let type = document.getElementById("type").value;
   let details = document.getElementById("details").value;
+function loadQuranAd(){
+  document.getElementById("adTitle").value = "قورئانی پیرۆز";
 
+  document.getElementById("adPrice").value = "";
+
+  document.getElementById("adText").value =
+    "قورئان بخوێنەوە، دڵت ئارام بکە\n" +
+    "خوێندنەوە و گوێگرتنی قورئان\n" +
+    "زیکری بەیانی و ئێوارە\n" +
+    "کاتی نوێژ، بانگ و قیبلەنما";
+
+  document.getElementById("videoStatus").textContent =
+    "دەقی ڕیکلامی قورئانی پیرۆز ئامادە کرا";
+}
   let message =
     "🌟 داواکاری نوێ - ریکلامی تایبەت\n\n" +
     "👤 ناو: " + name + "\n" +
