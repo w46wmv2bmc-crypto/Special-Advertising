@@ -151,12 +151,24 @@ if(el)el.textContent=t[id];
 });
 }
 function sendRequest(e){
-e.preventDefault();
-let message="داواکاری ڕیکلام\nناو: "+document.getElementById("name").value+
-"\nتەلەفۆن: "+document.getElementById("phone").value+
-"\nجۆر: "+document.getElementById("type").value+
-"\nوردەکاری: "+document.getElementById("details").value;
-alert("داواکارییەکەت ئامادەیە. بۆ ناردنی ڕاستەقینە پێویستە ژمارەی WhatsApp زیاد بکەین.");
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let type = document.getElementById("type").value;
+  let details = document.getElementById("details").value;
+
+  let message =
+    "🌟 داواکاری نوێ - ریکلامی تایبەت\n\n" +
+    "👤 ناو: " + name + "\n" +
+    "📞 ژمارە: " + phone + "\n" +
+    "🎬 جۆری ڕیکلام: " + type + "\n" +
+    "📝 وردەکاری: " + details;
+
+  let url = "https://wa.me/9647518864088?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
 }
 </script>
 </body>
