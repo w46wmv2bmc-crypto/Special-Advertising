@@ -136,6 +136,8 @@ footer{text-align:center;padding:25px;color:#c9a64b}
 >
 <p>تا ١٠ وێنە و کلیپی ڤیدیۆ هەڵبژێرە</p>
 
+<div id="mediaGallery" class="media-gallery"></div>
+
 
 <input id="adTitle" placeholder="ناوی بەرهەم یان کاروبار">
 
@@ -402,6 +404,21 @@ async function startAdVideo(){
    adRecording=false;
    status.textContent="هەڵەیەک لە تۆمارکردنی ڤیدیۆ ڕوویدا";
  }
+}
+
+.media-gallery{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:15px 0;
+}
+.media-gallery img,
+.media-gallery video{
+ width:100%;
+ height:110px;
+ object-fit:cover;
+ border:1px solid #c9a64b;
+ border-radius:10px;
 }
 
 </script>
